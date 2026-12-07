@@ -1,0 +1,360 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated campus student or staff profile with Scholar ID and email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "scholarId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "scholarId", "email", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized campus Lost & Found staff administrator.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["staff", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "FoundItem": {
+      "title": "FoundItem",
+      "description": "Public campus found-item catalog entry (PII-free).",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Jewelry", "Bags & Purses", "Electronics", "Footwear", "Accessories & IDs", "Other"]
+        },
+        "color": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "size": {
+          "type": "string",
+          "enum": ["Small", "Medium", "Large"]
+        },
+        "locationFound": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "foundAt": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "description": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Available", "Claimed", "Returned"]
+        },
+        "heldLocation": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "posterLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "createdByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "isPreloaded": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "color",
+        "size",
+        "locationFound",
+        "foundAt",
+        "description",
+        "status",
+        "heldLocation",
+        "posterLabel",
+        "createdByUid",
+        "isPreloaded",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ItemContact": {
+      "title": "ItemContact",
+      "description": "Isolated poster contact email for claim notification routing.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "posterUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "posterEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["itemId", "posterUid", "posterEmail", "createdAt"]
+    },
+    "ItemClaim": {
+      "title": "ItemClaim",
+      "description": "Student/visitor claim record for a found item.",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "claimantUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "claimantEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "claimantScholarId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "claimantPhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 30
+        },
+        "verificationNote": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 600
+        },
+        "matchScore": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Approved", "Rejected"]
+        },
+        "notificationStatus": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "itemId",
+        "itemTitle",
+        "claimantUid",
+        "claimantName",
+        "claimantEmail",
+        "claimantScholarId",
+        "claimantPhone",
+        "verificationNote",
+        "matchScore",
+        "status",
+        "notificationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Audit log of email notifications dispatched upon item claims.",
+      "type": "object",
+      "properties": {
+        "claimId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "recipientEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "claimantUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "claimantName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "deliveryMethod": {
+          "type": "string",
+          "enum": ["smtp", "recorded_fallback"]
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["sent", "recorded"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "claimId",
+        "itemId",
+        "itemTitle",
+        "recipientEmail",
+        "claimantUid",
+        "claimantName",
+        "deliveryMethod",
+        "deliveryStatus",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private student/staff user profiles indexed by Firebase Auth UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Campus Lost & Found staff admin records."
+    },
+    "/foundItems/{itemId}": {
+      "schema": { "$ref": "#/entities/FoundItem" },
+      "description": "Publicly searchable campus found items catalog."
+    },
+    "/itemContacts/{itemId}": {
+      "schema": { "$ref": "#/entities/ItemContact" },
+      "description": "Private poster contact emails isolated from public item documents."
+    },
+    "/claims/{claimId}": {
+      "schema": { "$ref": "#/entities/ItemClaim" },
+      "description": "Item ownership claims submitted by authenticated users."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Claim email notification dispatch logs."
+    }
+  }
+}

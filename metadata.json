@@ -1,0 +1,6 @@
+{
+  "name": "Campus Lost & Found Assistant",
+  "description": "AI-powered Campus Lost & Found Assistant with a White Owl finder guide, Google Gemini multimodal matching, Firebase Auth, item claiming, and an Admin Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
